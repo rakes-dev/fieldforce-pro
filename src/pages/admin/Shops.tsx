@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { db, handleFirestoreError, OperationType } from '../../lib/firebase';
-import { collection, query, getDocs, doc, updateDoc, orderBy, onSnapshot } from 'firebase/firestore';
-import { Store, Check, X, ExternalLink, MapPin, Search, Filter, ChevronRight } from 'lucide-react';
+import { collection, query, getDocs, doc, updateDoc, deleteDoc, orderBy, onSnapshot } from 'firebase/firestore';
+import { Store, Check, X, ExternalLink, MapPin, Search, Filter, ChevronRight, Trash2 } from 'lucide-react';
 import { cn } from '../../lib/utils';
 
 export default function AdminShops() {
@@ -30,6 +30,16 @@ export default function AdminShops() {
       setShops(shops.map(s => s.id === id ? { ...s, status } : s));
     } catch (error) {
       handleFirestoreError(error, OperationType.UPDATE, `shops/${id}`);
+    }
+  };
+
+  const handleDeleteShop = async (id: string) => {
+    if (!confirm('Are you sure you want to delete this shop? This action cannot be undone.')) return;
+    try {
+      await deleteDoc(doc(db, 'shops', id));
+      setShops(shops.filter(s => s.id !== id));
+    } catch (error) {
+      handleFirestoreError(error, OperationType.DELETE, `shops/${id}`);
     }
   };
 
@@ -87,6 +97,14 @@ export default function AdminShops() {
                     View Details
                     <ChevronRight className="w-3.5 h-3.5" />
                   </Link>
+                  <button
+                    onClick={() => handleDeleteShop(shop.id)}
+                    className="flex items-center gap-1.5 text-xs font-bold text-red-600 hover:bg-red-50 rounded-lg px-2 py-1.5 transition-colors"
+                    title="Delete Shop"
+                  >
+                    <Trash2 className="w-3 h-3" />
+                    Delete
+                  </button>
                </div>
             </div>
           </div>
