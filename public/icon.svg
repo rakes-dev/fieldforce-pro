@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <!-- Definitions for gradients and shadows -->
+  <defs>
+    <!-- Slate Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+
+    <!-- Electric Blue Pulse Gradient -->
+    <linearGradient id="pulseGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0.05" />
+    </linearGradient>
+
+    <!-- Glowing Blue Main Arrow Gradient -->
+    <linearGradient id="arrowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60A5FA" />
+      <stop offset="50%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+
+    <!-- Glow Filter -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Base App Tile Background (Squircle) -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bgGrad)" stroke="#334155" stroke-width="4" />
+
+  <!-- Geofence & Radar Circles -->
+  <!-- Outer Ring -->
+  <circle cx="256" cy="256" r="180" fill="none" stroke="#2563EB" stroke-dasharray="12 12" stroke-width="2" opacity="0.4" />
+  
+  <!-- Middle Ring (Pulsing Gradient) -->
+  <circle cx="256" cy="256" r="130" fill="url(#pulseGrad)" stroke="#3B82F6" stroke-width="3" opacity="0.6" />
+  
+  <!-- Inner Target Ring -->
+  <circle cx="256" cy="256" r="70" fill="none" stroke="#60A5FA" stroke-width="2" opacity="0.8" />
+
+  <!-- Grid Lines for High-tech Precision -->
+  <line x1="256" y1="50" x2="256" y2="462" stroke="#475569" stroke-width="1.5" stroke-dasharray="8 8" opacity="0.3" />
+  <line x1="50" y1="256" x2="462" y2="256" stroke="#475569" stroke-width="1.5" stroke-dasharray="8 8" opacity="0.3" />
+
+  <!-- Glowing Active GPS Node (Subtle top-right beacon) -->
+  <circle cx="396" cy="116" r="14" fill="#10B981" filter="url(#glow)" />
+  <circle cx="396" cy="116" r="6" fill="#FFFFFF" />
+
+  <!-- Main Tracking Arrow (GPS Locator Indicator) -->
+  <g transform="translate(256, 256) rotate(-45)">
+    <!-- Main Glowing Path of Locator Arrow -->
+    <path d="M 0 -105 L 85 95 L 15 70 L 0 5 M 0 -105 L -85 95 L -15 70 L 0 5" 
+          fill="url(#arrowGrad)" 
+          filter="url(#glow)" 
+          project="FieldForce Locator Pointer" />
+          
+    <!-- Inner Accent Line -->
+    <path d="M 0 -85 L 0 55" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.9" />
+
+    <!-- Core Center Connection Star -->
+    <circle cx="0" cy="5" r="8" fill="#FFFFFF" />
+  </g>
+
+  <!-- Branding Accent Dots -->
+  <circle cx="116" cy="116" r="5" fill="#3B82F6" opacity="0.5" />
+  <circle cx="116" cy="396" r="5" fill="#3B82F6" opacity="0.5" />
+  <circle cx="396" cy="396" r="5" fill="#3B82F6" opacity="0.5" />
+</svg>
