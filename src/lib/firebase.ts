@@ -1,6 +1,6 @@
 import { initializeApp, FirebaseOptions } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
-import { getFirestore, doc, getDocFromServer } from 'firebase/firestore';
+import { getFirestore, doc } from 'firebase/firestore';
 
 const firebaseConfig: FirebaseOptions = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -75,14 +75,5 @@ export function handleFirestoreError(error: unknown, operationType: OperationTyp
   }
 }
 
-// Critical connection test
-async function testConnection() {
-  try {
-    await getDocFromServer(doc(db, 'test', 'connection'));
-  } catch (error) {
-    if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.error("Please check your Firebase configuration.");
-    }
-  }
-}
-testConnection();
+// Removed: automatic connection test that fired an unneeded Firestore read on every load.
+// If you want to verify connectivity, call getDocFromServer() explicitly where needed.

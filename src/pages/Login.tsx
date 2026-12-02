@@ -188,6 +188,16 @@ export default function Login() {
           <p className="mt-10 text-[10px] text-slate-300 uppercase tracking-[0.2em] font-bold">
             Enterprise Grade Security
           </p>
+
+          {/* Public demo credentials note */}
+          <div className="mt-8 p-4 bg-blue-50 border border-blue-100 rounded-2xl">
+            <p className="text-[10px] font-bold text-blue-600 uppercase tracking-widest mb-2">Demo Access</p>
+            <div className="space-y-1 text-xs text-slate-700">
+              <p><span className="font-bold text-blue-800">Role:</span> Admin</p>
+              <p><span className="font-bold text-blue-800">Email:</span> admin@admin.con</p>
+              <p><span className="font-bold text-blue-800">Password:</span> admin123</p>
+            </div>
+          </div>
         </div>
       </motion.div>
     </div>
