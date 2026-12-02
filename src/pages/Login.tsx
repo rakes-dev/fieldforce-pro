@@ -194,7 +194,7 @@ export default function Login() {
             <p className="text-[10px] font-bold text-blue-600 uppercase tracking-widest mb-2">Demo Access</p>
             <div className="space-y-1 text-xs text-slate-700">
               <p><span className="font-bold text-blue-800">Role:</span> Admin</p>
-              <p><span className="font-bold text-blue-800">Email:</span> admin@admin.con</p>
+              <p><span className="font-bold text-blue-800">Email:</span> admin@admin.com</p>
               <p><span className="font-bold text-blue-800">Password:</span> admin123</p>
             </div>
           </div>
